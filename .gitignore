@@ -1,0 +1,86 @@
+# =========================
+# OS / Editor
+# =========================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains
+.idea/
+
+# =========================
+# Node / JS
+# =========================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# =========================
+# Electron
+# =========================
+*.asar
+*.asar.gz
+electron-builder.json
+release/
+
+# =========================
+# Python / AI service
+# =========================
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+*.egg-info/
+*.pytest_cache/
+*.mypy_cache/
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Misc
+# =========================
+.DS_Store
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# =========================
+# Docker
+# =========================
+*.dockerignore
+docker-compose.override.yml
