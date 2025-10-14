@@ -13,7 +13,7 @@
     <description>Chimera Spring Boot backend</description>
 
     <properties>
-        <java.version>17</java.version>
+        <java.version>24</java.version>
         <spring.boot.version>3.3.3</spring.boot.version>
     </properties>
 
