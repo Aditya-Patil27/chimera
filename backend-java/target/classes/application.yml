@@ -1,3 +1,5 @@
+# src/main/resources/application.yml
+
 server:
   port: ${SERVER_PORT:3001}
 
@@ -5,9 +7,10 @@ spring:
   application:
     name: chimera-backend
   datasource:
-    url: ${JDBC_DATABASE_URL:}
+    # 🎯 FIX: Changed 'https://' to 'jdbc:postgresql://' and included the database name 'oops_cp'.
+    url: jdbc:postgresql://buvxtcjgkkjiygjwlipg.supabase.co:5432/oops_cp 
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:password}
+    password: aditya2721
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
