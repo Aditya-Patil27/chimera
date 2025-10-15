@@ -48,6 +48,8 @@ public class WebConfig {
             }
         } else {
             config.addAllowedOrigin("http://localhost:3000");
+            config.addAllowedOrigin("http://localhost:3001");
+            config.addAllowedOrigin("http://localhost:5173");
         }
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

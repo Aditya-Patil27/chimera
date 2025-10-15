@@ -34,7 +34,7 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
 
   const fetchAvailableAgents = async () => {
     try {
-      const response = await fetch('http://localhost:3001/agents/available');
+      const response = await fetch('http://localhost:8080/agents/available');
       const data = await response.json();
       setAvailableAgents(data.available_agents || []);
     } catch (err) {
@@ -66,7 +66,7 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
         subject: emails[0]?.subject || 'Email Thread'
       };
 
-      const response = await fetch('http://localhost:3001/agents/process-thread', {
+      const response = await fetch('http://localhost:8080/agents/process-thread', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -106,109 +106,130 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
     });
   };
 
-  return React.createElement(
-    'div',
-    { className: 'bg-white rounded-lg shadow-md p-6' },
-    React.createElement('h3', { className: 'text-lg font-semibold mb-4' }, 'AI Email Processing'),
-    
-    // Agent Selection
-    React.createElement(
-      'div',
-      { className: 'mb-4' },
-      React.createElement(
-        'label',
-        { className: 'block text-sm font-medium text-gray-700 mb-2' },
-        'Select AI Agents:'
-      ),
-      React.createElement(
-        'div',
-        { className: 'space-y-2' },
-        availableAgents.map((agent: string) =>
-          React.createElement(
-            'label',
-            { key: agent, className: 'flex items-center' },
-            React.createElement('input', {
-              type: 'checkbox',
-              checked: selectedAgents.indexOf(agent) !== -1,
-              onChange: () => handleAgentToggle(agent),
-              className: 'mr-2 h-4 w-4 text-blue-600 rounded border-gray-300'
-            }),
-            React.createElement(
-              'span',
-              { className: 'text-sm text-gray-700 capitalize' },
-              agent
-            )
-          )
-        )
-      )
-    ),
-
-    // Process Button
-    React.createElement(
-      'button',
-      {
-        onClick: processEmails,
-        disabled: isProcessing || selectedAgents.length === 0,
-        className: `w-full py-2 px-4 rounded-md font-medium ${
-          isProcessing || selectedAgents.length === 0
-            ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-            : 'bg-blue-600 text-white hover:bg-blue-700'
-        }`
-      },
-      isProcessing ? 'Processing...' : `Process ${emails.length} Email(s)`
-    ),
-
-    // Error Display
-    error && React.createElement(
-      'div',
-      { className: 'mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded' },
-      error
-    ),
-
-    // Results Display
-    results && React.createElement(
-      'div',
-      { className: 'mt-6 space-y-4' },
-      React.createElement('h4', { className: 'font-semibold text-gray-900' }, 'Processing Results'),
+  return (
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">AI Email Processing</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Process emails with AI agents</p>
+        </div>
+        <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+          <span className="text-2xl">🤖</span>
+        </div>
+      </div>
       
-      // Summary
-      results.results?.summarizer && React.createElement(
-        'div',
-        { className: 'p-4 bg-blue-50 rounded-lg' },
-        React.createElement('h5', { className: 'font-medium text-blue-900 mb-2' }, 'Summary'),
-        React.createElement('p', { className: 'text-blue-800' }, results.results.summarizer.summary),
-        React.createElement(
-          'div',
-          { className: 'mt-2 text-sm text-blue-600' },
-          `Compression: ${(results.results.summarizer.compression_ratio * 100).toFixed(1)}% 
-          (${results.results.summarizer.summary_word_count} words from ${results.results.summarizer.original_word_count})`
-        )
-      ),
+      {/* Agent Selection */}
+      <div className="mb-6">
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+          Select AI Agents:
+        </label>
+        <div className="space-y-2">
+          {availableAgents.map((agent: string) => (
+            <label key={agent} className="flex items-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors">
+              <input
+                type="checkbox"
+                checked={selectedAgents.indexOf(agent) !== -1}
+                onChange={() => handleAgentToggle(agent)}
+                className="mr-3 h-4 w-4 text-blue-600 rounded border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500"
+              />
+              <span className="text-sm text-gray-700 dark:text-gray-300 capitalize font-medium">
+                {agent}
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
 
-      // Questions
-      results.results?.qa?.questions_found && results.results.qa.questions_found.length > 0 && React.createElement(
-        'div',
-        { className: 'p-4 bg-green-50 rounded-lg' },
-        React.createElement('h5', { className: 'font-medium text-green-900 mb-2' }, 'Questions Found'),
-        React.createElement(
-          'ul',
-          { className: 'space-y-1' },
-          results.results.qa.questions_found.map((question: string, index: number) =>
-            React.createElement(
-              'li',
-              { key: index, className: 'text-green-800' },
-              `• ${question}`
-            )
-          )
-        )
-      ),
+      {/* Process Button */}
+      <button
+        onClick={processEmails}
+        disabled={isProcessing || selectedAgents.length === 0}
+        className={`w-full py-3 px-4 rounded-lg font-medium transition-all transform ${
+          isProcessing || selectedAgents.length === 0
+            ? 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+            : 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 hover:scale-105'
+        }`}
+      >
+        {isProcessing ? (
+          <span className="flex items-center justify-center">
+            <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Processing...
+          </span>
+        ) : (
+          `Process ${emails.length} Email(s)`
+        )}
+      </button>
 
-      // Processing Time
-      React.createElement(
-        'div',
-        { className: 'text-sm text-gray-500' },
-        `Processing completed in ${results.processing_time?.toFixed(2)}s using agents: ${results.agents_used.join(', ')}`
-      )
-    )
+      {/* Error Display */}
+      {error && (
+        <div className="mt-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-lg flex items-start">
+          <svg className="w-5 h-5 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+          </svg>
+          <span className="text-sm">{error}</span>
+        </div>
+      )}
+
+      {/* Results Display */}
+      {results && (
+        <div className="mt-6 space-y-4">
+          <h4 className="font-semibold text-gray-900 dark:text-white flex items-center">
+            <svg className="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+            </svg>
+            Processing Results
+          </h4>
+          
+          {/* Summary */}
+          {results.results?.summarizer && (
+            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+              <div className="flex items-start">
+                <span className="text-2xl mr-3">📝</span>
+                <div className="flex-1">
+                  <h5 className="font-semibold text-blue-900 dark:text-blue-300 mb-2">Summary</h5>
+                  <p className="text-blue-800 dark:text-blue-200 text-sm leading-relaxed">{results.results.summarizer.summary}</p>
+                  <div className="mt-3 flex items-center text-xs text-blue-600 dark:text-blue-400">
+                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Compression: {(results.results.summarizer.compression_ratio * 100).toFixed(1)}% 
+                    ({results.results.summarizer.summary_word_count} words from {results.results.summarizer.original_word_count})
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Questions */}
+          {results.results?.qa?.questions_found && results.results.qa.questions_found.length > 0 && (
+            <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+              <div className="flex items-start">
+                <span className="text-2xl mr-3">❓</span>
+                <div className="flex-1">
+                  <h5 className="font-semibold text-green-900 dark:text-green-300 mb-2">Questions Found</h5>
+                  <ul className="space-y-2">
+                    {results.results.qa.questions_found.map((question: string, index: number) => (
+                      <li key={index} className="text-green-800 dark:text-green-200 text-sm flex items-start">
+                        <span className="text-green-500 mr-2">•</span>
+                        <span>{question}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Processing Time */}
+          <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 pt-2 border-t border-gray-200 dark:border-gray-700">
+            <span>Processing completed in {results.processing_time?.toFixed(2)}s</span>
+            <span>Agents: {results.agents_used.join(', ')}</span>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
