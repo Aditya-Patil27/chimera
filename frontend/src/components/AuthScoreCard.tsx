@@ -31,8 +31,8 @@ export const AuthScoreCard: React.FC = () => {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">Authentication Score</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">Check your email security status</p>
         </div>
-        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-          <span className="text-2xl">🔐</span>
+          <div className="w-12 h-12 bg-brand-50 dark:bg-brand-900/20 rounded-lg flex items-center justify-center">
+            <span className="text-sm font-semibold text-brand-700 dark:text-brand-300">SEC</span>
         </div>
       </div>
 

@@ -10,14 +10,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView }) => {
   const { isDark, toggleTheme } = useTheme();
 
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { id: 'auth-score', label: 'Check Auth Score', icon: '🔐' },
-    { id: 'summary', label: 'Summary Agent', icon: '📝' },
-    { id: 'profile', label: 'Profile', icon: '👤' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'auth-score', label: 'Check Auth Score' },
+    { id: 'summary', label: 'Summary Agent' },
+    { id: 'profile', label: 'Profile' },
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-sm">
+  <nav className="sticky top-0 z-50 bg-white dark:bg-neutral-900 border-b border-gray-200 dark:border-neutral-800 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -39,11 +39,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView }) => {
                 onClick={() => onNavigate(item.id)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                   currentView === item.id
-                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-300'
+                : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
                 }`}
               >
-                <span className="mr-2">{item.icon}</span>
                 {item.label}
               </button>
             ))}
@@ -52,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView }) => {
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
             aria-label="Toggle dark mode"
           >
             {isDark ? (
@@ -79,7 +78,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView }) => {
                   : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
             >
-              <span className="mr-1">{item.icon}</span>
               {item.label}
             </button>
           ))}

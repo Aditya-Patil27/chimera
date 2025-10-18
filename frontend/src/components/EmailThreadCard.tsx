@@ -7,14 +7,14 @@ interface EmailThreadCardProps {
 
 export const EmailThreadCard: React.FC<EmailThreadCardProps> = ({ emails }) => {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+  <div className="bg-white dark:bg-neutral-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-neutral-700">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">Email Thread</h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">{emails.length} messages in conversation</p>
         </div>
-        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-          <span className="text-2xl">📧</span>
+        <div className="w-12 h-12 bg-brand-50 dark:bg-brand-900/20 rounded-lg flex items-center justify-center">
+          <span className="text-sm font-semibold text-brand-700 dark:text-brand-300">TH</span>
         </div>
       </div>
 
@@ -22,11 +22,11 @@ export const EmailThreadCard: React.FC<EmailThreadCardProps> = ({ emails }) => {
         {emails.map((email, index) => (
           <div
             key={index}
-            className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border-l-4 border-blue-500 dark:border-blue-400 hover:shadow-md transition-shadow"
+            className="p-4 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg border-l-4 border-brand-500 dark:border-brand-400 hover:shadow-md transition-shadow"
           >
             <div className="flex justify-between items-start mb-2">
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                <div className="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-700 rounded-full flex items-center justify-center text-white text-xs font-bold">
                   {email.sender?.charAt(0).toUpperCase() || 'U'}
                 </div>
                 <span className="font-semibold text-gray-900 dark:text-white text-sm">

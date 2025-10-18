@@ -107,14 +107,14 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+  <div className="bg-white dark:bg-neutral-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-neutral-700">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">AI Email Processing</h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">Process emails with AI agents</p>
         </div>
-        <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
-          <span className="text-2xl">🤖</span>
+        <div className="w-12 h-12 bg-brand-50 dark:bg-brand-900/20 rounded-lg flex items-center justify-center">
+          <span className="text-sm font-semibold text-brand-700 dark:text-brand-300">AI</span>
         </div>
       </div>
       
@@ -125,12 +125,12 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
         </label>
         <div className="space-y-2">
           {availableAgents.map((agent: string) => (
-            <label key={agent} className="flex items-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors">
+            <label key={agent} className="flex items-center p-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 cursor-pointer transition-colors">
               <input
                 type="checkbox"
                 checked={selectedAgents.indexOf(agent) !== -1}
                 onChange={() => handleAgentToggle(agent)}
-                className="mr-3 h-4 w-4 text-blue-600 rounded border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500"
+                className="mr-3 h-4 w-4 text-brand-600 rounded border-gray-300 dark:border-neutral-600 focus:ring-2 focus:ring-brand-500"
               />
               <span className="text-sm text-gray-700 dark:text-gray-300 capitalize font-medium">
                 {agent}
@@ -146,12 +146,12 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
         disabled={isProcessing || selectedAgents.length === 0}
         className={`w-full py-3 px-4 rounded-lg font-medium transition-all transform ${
           isProcessing || selectedAgents.length === 0
-            ? 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-            : 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 hover:scale-105'
+            ? 'bg-gray-300 dark:bg-neutral-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+            : 'bg-brand-600 text-white hover:bg-brand-700 hover:scale-105'
         }`}
       >
         {isProcessing ? (
-          <span className="flex items-center justify-center">
+            <span className="flex items-center justify-center">
             <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -175,7 +175,7 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
 
       {/* Results Display */}
       {results && (
-        <div className="mt-6 space-y-4">
+  <div className="mt-6 space-y-4">
           <h4 className="font-semibold text-gray-900 dark:text-white flex items-center">
             <svg className="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -185,12 +185,12 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
           
           {/* Summary */}
           {results.results?.summarizer && (
-            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+            <div className="p-4 bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 rounded-lg">
               <div className="flex items-start">
-                <span className="text-2xl mr-3">📝</span>
+                <span className="text-sm font-semibold mr-3 text-brand-600 dark:text-brand-300">SUM</span>
                 <div className="flex-1">
-                  <h5 className="font-semibold text-blue-900 dark:text-blue-300 mb-2">Summary</h5>
-                  <p className="text-blue-800 dark:text-blue-200 text-sm leading-relaxed">{results.results.summarizer.summary}</p>
+                  <h5 className="font-semibold text-brand-700 dark:text-brand-300 mb-2">Summary</h5>
+                  <p className="text-neutral-700 dark:text-neutral-200 text-sm leading-relaxed">{results.results.summarizer.summary}</p>
                   <div className="mt-3 flex items-center text-xs text-blue-600 dark:text-blue-400">
                     <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -205,15 +205,15 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
 
           {/* Questions */}
           {results.results?.qa?.questions_found && results.results.qa.questions_found.length > 0 && (
-            <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-900/20 border border-neutral-200 dark:border-neutral-800 rounded-lg">
               <div className="flex items-start">
-                <span className="text-2xl mr-3">❓</span>
+                <span className="text-sm font-semibold mr-3 text-neutral-600 dark:text-neutral-300">Q</span>
                 <div className="flex-1">
-                  <h5 className="font-semibold text-green-900 dark:text-green-300 mb-2">Questions Found</h5>
+                  <h5 className="font-semibold text-neutral-800 dark:text-neutral-300 mb-2">Questions Found</h5>
                   <ul className="space-y-2">
                     {results.results.qa.questions_found.map((question: string, index: number) => (
                       <li key={index} className="text-green-800 dark:text-green-200 text-sm flex items-start">
-                        <span className="text-green-500 mr-2">•</span>
+                        <span className="text-neutral-500 mr-2">•</span>
                         <span>{question}</span>
                       </li>
                     ))}

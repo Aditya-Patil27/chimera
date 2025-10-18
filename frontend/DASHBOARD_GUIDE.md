@@ -1,6 +1,6 @@
-# 🎨 Modern SaaS Dashboard - Chimera AI Email Assistant
+# Modern SaaS Dashboard - Chimera AI Email Assistant
 
-## ✨ Features Implemented
+## Features Implemented
 
 ### 1. **Top Navigation Bar**
 - **Dashboard** - Main overview with all 3 cards
@@ -60,7 +60,7 @@
   - DMARC Policy
 - Retry functionality
 
-## 🎨 Design Features
+## Design Features
 
 ### Styling
 - ✅ Rounded corners (rounded-xl)
@@ -83,7 +83,7 @@
 - ✅ Grid layout adjusts to screen size
 - ✅ Tablet and desktop optimized
 
-## 🚀 How to Use
+## How to Use
 
 ### Run the Frontend
 ```bash
@@ -104,7 +104,7 @@ npm run dev
 - Moon icon (🌙) in light mode
 - Persists across page refreshes
 
-## 🎯 Component Structure
+## Component Structure
 
 ```
 src/
@@ -142,7 +142,7 @@ src/
 3. **Summary Agent View** - 2-column layout
 4. **Profile View** - Centered card
 
-## 🔥 Modern Features
+## Modern Features
 
 - Animated status indicators
 - Loading spinners
@@ -153,7 +153,7 @@ src/
 - Custom scrollbars
 - Responsive grids
 
-## 🎨 Professional Touch
+## Professional Touch
 
 - Clean minimal design
 - Professional typography
@@ -165,4 +165,4 @@ src/
 
 ---
 
-**Made with ❤️ for Chimera AI Email Assistant**
+**Made with care for Chimera AI Email Assistant**
