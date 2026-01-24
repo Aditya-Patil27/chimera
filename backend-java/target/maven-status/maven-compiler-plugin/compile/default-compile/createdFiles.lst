@@ -1,5 +1,0 @@
-com\chimera\config\WebConfig.class
-com\chimera\health\HealthController.class
-com\chimera\agents\dto\ThreadDataDto.class
-com\chimera\ChimeraApplication.class
-com\chimera\agents\dto\EmailDto.class
