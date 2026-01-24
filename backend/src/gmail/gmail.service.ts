@@ -76,7 +76,7 @@ export class GmailService {
       format: 'minimal',
     });
 
-    const messageIds = thread.data.messages?.map((m) => m.id) || [];
+    const messageIds = thread.data.messages?.map((m) => m.id).filter((id): id is string => id !== null && id !== undefined) || [];
 
     // Remove UNREAD label from all messages
     for (const messageId of messageIds) {
@@ -99,7 +99,7 @@ export class GmailService {
       format: 'minimal',
     });
 
-    const messageIds = thread.data.messages?.map((m) => m.id) || [];
+    const messageIds = thread.data.messages?.map((m) => m.id).filter((id): id is string => id !== null && id !== undefined) || [];
 
     for (const messageId of messageIds) {
       await gmail.users.messages.modify({
@@ -120,6 +120,8 @@ export class GmailService {
 
     for (const threadSummary of threadList) {
       try {
+        if (!threadSummary.id) continue;
+
         const parsedThread = await this.fetchThread(userId, threadSummary.id);
 
         // Upsert thread

@@ -7,7 +7,8 @@ Provides a unified interface for calling Gemini API for the Council agents.
 import os
 import logging
 from typing import Optional
-import google.generativeai as genai
+from google import genai
+
 
 logger = logging.getLogger(__name__)
 
@@ -16,13 +17,15 @@ class LLMClient:
     """Client for interacting with Gemini API"""
 
     def __init__(self):
-        self.api_key = os.getenv("GEMINI_API_KEY")
+        # API key is now loaded via Settings in app/core/config.py
+        from app.core.config import settings
+        self.api_key = settings.GEMINI_API_KEY
+
         if not self.api_key:
             logger.warning("GEMINI_API_KEY not set. Council features will be limited.")
             self.client = None
         else:
-            genai.configure(api_key=self.api_key)
-            self.client = genai.GenerativeModel('gemini-pro')
+            self.client = genai.Client(api_key=self.api_key)
             logger.info("Gemini API client initialized")
 
     def is_available(self) -> bool:
@@ -35,7 +38,7 @@ class LLMClient:
         system_prompt: Optional[str] = None,
         max_tokens: int = 1024,
         temperature: float = 0.7,
-        model: str = "gemini-pro"
+        model: str = "gemini-2.0-flash-exp"
     ) -> str:
         """
         Generate a response from Gemini
@@ -59,16 +62,14 @@ class LLMClient:
             if system_prompt:
                 full_prompt = f"{system_prompt}\n\n{prompt}"
 
-            # Configure generation parameters
-            generation_config = genai.types.GenerationConfig(
-                max_output_tokens=max_tokens,
-                temperature=temperature,
-            )
-
-            # Generate response
-            response = self.client.generate_content(
-                full_prompt,
-                generation_config=generation_config
+            # Generate response using new SDK
+            response = self.client.models.generate_content(
+                model=model,
+                contents=full_prompt,
+                config={
+                    "max_output_tokens": max_tokens,
+                    "temperature": temperature,
+                }
             )
 
             # Extract text from response

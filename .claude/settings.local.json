@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(npx @nestjs/cli new:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(ls -la:*)",
+      "Bash(pip install:*)"
     ]
   }
 }
