@@ -6,7 +6,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 // Create axios instance with auth interceptor
 const createApiClient = (): AxiosInstance => {
   const client = axios.create({
-    baseURL: API_URL,
+    baseURL: `${API_URL}/api`,
     timeout: 30000,
     headers: {
       'Content-Type': 'application/json',

@@ -1,15 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Keyboard } from 'lucide-react';
+import { Keyboard, RefreshCw } from 'lucide-react';
 import { useThreadsStore, useFilteredThreads, Thread } from '../store/threadsStore';
 import { threadsApi } from '../services/api/threads';
+import { syncApi } from '../services/api/sync';
 import ThreadList from '../components/inbox/ThreadList';
 import InboxHeader from '../components/inbox/InboxHeader';
 import GlassCard from '../components/ui/GlassCard';
 
 const Inbox = () => {
   const navigate = useNavigate();
+  const [isSyncing, setIsSyncing] = useState(false);
   const {
     threads,
     filter,
@@ -24,11 +26,23 @@ const Inbox = () => {
   const filteredThreads = useFilteredThreads();
   const unreadCount = threads.filter((t) => t.unread).length;
 
-  // Fetch threads on mount
+  // Sync and fetch threads on mount
   useEffect(() => {
-    const fetchThreads = async () => {
+    const syncAndFetch = async () => {
       setLoading(true);
       try {
+        // First trigger a Gmail sync
+        setIsSyncing(true);
+        try {
+          await syncApi.triggerSync(50);
+          // Wait a bit for sync to process
+          await new Promise(resolve => setTimeout(resolve, 2000));
+        } catch (syncErr) {
+          console.warn('Sync failed, fetching cached threads:', syncErr);
+        }
+        setIsSyncing(false);
+        
+        // Then fetch threads from database
         const data = await threadsApi.getThreads(50, 0);
         setThreads(data);
       } catch (err: any) {
@@ -38,11 +52,27 @@ const Inbox = () => {
       }
     };
 
-    fetchThreads();
+    syncAndFetch();
   }, [setThreads, setLoading, setError]);
 
   const handleSelectThread = (thread: Thread) => {
     navigate(`/thread/${thread.id}`);
+  };
+
+  const handleManualSync = async () => {
+    setIsSyncing(true);
+    setLoading(true);
+    try {
+      await syncApi.triggerSync(50);
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      const data = await threadsApi.getThreads(50, 0);
+      setThreads(data);
+    } catch (err: any) {
+      setError(err.message || 'Sync failed');
+    } finally {
+      setIsSyncing(false);
+      setLoading(false);
+    }
   };
 
   return (
@@ -52,6 +82,8 @@ const Inbox = () => {
         onFilterChange={setFilter}
         threadCount={threads.length}
         unreadCount={unreadCount}
+        onSync={handleManualSync}
+        isSyncing={isSyncing}
       />
 
       {error && (

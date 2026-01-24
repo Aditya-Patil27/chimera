@@ -30,13 +30,14 @@ export class AuthController {
       const { accessToken, user } = await this.authService.handleGoogleLogin(googleUser);
 
       // Redirect to frontend with token
-      const frontendUrl = this.configService.get<string>('frontend.url');
+      const frontendUrl = this.configService.get<string>('frontend.url') || this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173';
       const redirectUrl = `${frontendUrl}/auth/callback?token=${accessToken}&user=${encodeURIComponent(JSON.stringify(user))}`;
 
+      this.logger.log(`Redirecting to: ${redirectUrl.substring(0, 100)}...`);
       res.redirect(redirectUrl);
     } catch (error) {
       this.logger.error(`OAuth callback error: ${error.message}`);
-      const frontendUrl = this.configService.get<string>('frontend.url');
+      const frontendUrl = this.configService.get<string>('frontend.url') || this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173';
       res.redirect(`${frontendUrl}/login?error=auth_failed`);
     }
   }

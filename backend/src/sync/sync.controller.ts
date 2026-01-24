@@ -3,7 +3,7 @@ import { InjectQueue } from '@nestjs/bull';
 import type { Queue } from 'bull';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
-@Controller('api/sync')
+@Controller('sync')
 @UseGuards(JwtAuthGuard)
 export class SyncController {
   private readonly logger = new Logger(SyncController.name);

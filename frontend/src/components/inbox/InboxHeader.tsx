@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
-import { Mail, MessageCircle, Star } from 'lucide-react';
+import { Mail, MessageCircle, Star, RefreshCw } from 'lucide-react';
 
 interface InboxHeaderProps {
   filter: 'all' | 'unread' | 'starred';
   onFilterChange: (filter: 'all' | 'unread' | 'starred') => void;
   threadCount: number;
   unreadCount: number;
+  onSync?: () => void;
+  isSyncing?: boolean;
 }
 
 const InboxHeader = ({
@@ -13,6 +15,8 @@ const InboxHeader = ({
   onFilterChange,
   threadCount,
   unreadCount,
+  onSync,
+  isSyncing,
 }: InboxHeaderProps) => {
   const filters = [
     { key: 'all' as const, label: 'All', icon: Mail, count: threadCount },
@@ -75,6 +79,25 @@ const InboxHeader = ({
           </motion.button>
         ))}
       </div>
+
+      {onSync && (
+        <motion.button
+          onClick={onSync}
+          disabled={isSyncing}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className={`
+            p-2 rounded-lg border transition-colors duration-200
+            ${isSyncing 
+              ? 'bg-cyber-cyan/20 border-cyber-cyan/50 text-cyber-cyan cursor-wait' 
+              : 'bg-cyber-surface/50 border-cyber-border/30 text-cyber-text-muted hover:text-cyber-cyan hover:border-cyber-cyan/30'
+            }
+          `}
+          title="Sync Gmail"
+        >
+          <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
+        </motion.button>
+      )}
     </div>
   );
 };

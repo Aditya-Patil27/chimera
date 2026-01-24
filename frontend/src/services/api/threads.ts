@@ -14,7 +14,7 @@ export interface GetThreadResponse extends Thread {
 export const threadsApi = {
   // Get paginated thread list
   async getThreads(limit = 50, offset = 0): Promise<Thread[]> {
-    const response = await apiClient.get('/api/threads', {
+    const response = await apiClient.get('/threads', {
       params: { limit, offset },
     });
     return response.data;
@@ -22,7 +22,7 @@ export const threadsApi = {
 
   // Get single thread with emails and summaries
   async getThread(threadId: string): Promise<GetThreadResponse> {
-    const response = await apiClient.get(`/api/threads/${threadId}`);
+    const response = await apiClient.get(`/threads/${threadId}`);
     return response.data;
   },
 
@@ -31,7 +31,7 @@ export const threadsApi = {
     threadId: string,
     type: 'scribe' | 'council' = 'scribe'
   ): Promise<Summary | null> {
-    const response = await apiClient.get(`/api/threads/${threadId}/summary`, {
+    const response = await apiClient.get(`/threads/${threadId}/summary`, {
       params: { type },
     });
     return response.data;
@@ -39,23 +39,23 @@ export const threadsApi = {
 
   // Generate scribe summary
   async generateScribeSummary(threadId: string): Promise<Summary> {
-    const response = await apiClient.post(`/api/threads/${threadId}/summarize`);
+    const response = await apiClient.post(`/threads/${threadId}/summarize`);
     return response.data;
   },
 
   // Generate council (deep) summary
   async generateCouncilSummary(threadId: string): Promise<Summary> {
-    const response = await apiClient.post(`/api/threads/${threadId}/deep-analyze`);
+    const response = await apiClient.post(`/threads/${threadId}/deep-analyze`);
     return response.data;
   },
 
   // Mark thread as read
   async markAsRead(threadId: string): Promise<void> {
-    await apiClient.patch(`/api/threads/${threadId}/mark-read`);
+    await apiClient.patch(`/threads/${threadId}/mark-read`);
   },
 
   // Archive thread
   async archiveThread(threadId: string): Promise<void> {
-    await apiClient.post(`/api/threads/${threadId}/archive`);
+    await apiClient.post(`/threads/${threadId}/archive`);
   },
 };
