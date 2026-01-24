@@ -43,15 +43,14 @@ export class AuthService {
     // Create or get user in Supabase Auth
     const supabase = this.supabaseService.getClient();
 
-    // Check if user exists
-    const { data: existingUser } = await supabase.auth.admin.getUserByEmail(
-      googleUser.email,
-    );
+    // Check if user exists by querying the users table
+    const { data: usersData } = await supabase.auth.admin.listUsers();
+    const existingUser = usersData?.users?.find((u: any) => u.email === googleUser.email);
 
     let userId: string;
 
-    if (existingUser?.user) {
-      userId = existingUser.user.id;
+    if (existingUser) {
+      userId = existingUser.id;
       this.logger.log(`Existing user found: ${userId}`);
     } else {
       // Create new user

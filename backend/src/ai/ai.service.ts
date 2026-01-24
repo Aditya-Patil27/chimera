@@ -13,7 +13,7 @@ export class AiService {
   private readonly aiServiceUrl: string;
 
   constructor(private configService: ConfigService) {
-    this.aiServiceUrl = this.configService.get<string>('aiService.url');
+    this.aiServiceUrl = this.configService.get<string>('aiService.url') || 'http://localhost:8000';
   }
 
   private async makeRequest<T>(

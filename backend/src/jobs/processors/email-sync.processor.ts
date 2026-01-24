@@ -1,5 +1,5 @@
 import { Processor, Process, OnQueueActive, OnQueueCompleted, OnQueueFailed } from '@nestjs/bull';
-import { Job } from 'bull';
+import type { Job } from 'bull';
 import { Logger } from '@nestjs/common';
 import { GmailService } from '../../gmail/gmail.service';
 import { ThreadsService } from '../../threads/threads.service';

@@ -18,6 +18,8 @@ interface EmailThreadProcessorProps {
   onProcessingComplete?: (results: any) => void;
 }
 
+const AI_SERVICE_URL = import.meta.env.VITE_AI_SERVICE_URL || 'http://localhost:8000';
+
 export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
   emails,
   onProcessingComplete
@@ -34,7 +36,7 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
 
   const fetchAvailableAgents = async () => {
     try {
-      const response = await fetch('http://localhost:8080/agents/available');
+      const response = await fetch(`${AI_SERVICE_URL}/process/agents`);
       const data = await response.json();
       setAvailableAgents(data.available_agents || []);
     } catch (err) {
@@ -66,13 +68,13 @@ export const EmailThreadProcessor: React.FC<EmailThreadProcessorProps> = ({
         subject: emails[0]?.subject || 'Email Thread'
       };
 
-      const response = await fetch('http://localhost:8080/agents/process-thread', {
+      const response = await fetch(`${AI_SERVICE_URL}/process/thread`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          threadData,
+          thread_data: threadData,
           agents: selectedAgents
         })
       });
