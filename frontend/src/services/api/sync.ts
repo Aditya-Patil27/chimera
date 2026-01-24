@@ -21,7 +21,7 @@ export interface SyncStatusResponse {
 export const syncApi = {
   // Trigger email sync
   async triggerSync(maxResults = 50): Promise<SyncResponse> {
-    const response = await apiClient.post('/api/sync/trigger', null, {
+    const response = await apiClient.post('/sync/trigger', null, {
       params: { maxResults },
     });
     return response.data;
@@ -29,7 +29,7 @@ export const syncApi = {
 
   // Get sync status
   async getSyncStatus(): Promise<SyncStatusResponse> {
-    const response = await apiClient.get('/api/sync/status');
+    const response = await apiClient.get('/sync/status');
     return response.data;
   },
 };

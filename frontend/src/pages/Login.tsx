@@ -15,14 +15,18 @@ const Login = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
+      console.log('Login: User is authenticated, redirecting to inbox');
       const from = (location.state as any)?.from?.pathname || '/inbox';
-      navigate(from, { replace: true });
+      // Use window.location for a clean redirect
+      window.location.href = from;
+    } else {
+      console.log('Login: User not authenticated');
     }
-  }, [isAuthenticated, navigate, location]);
+  }, [isAuthenticated, location]);
 
   const handleGoogleLogin = () => {
-    // Redirect to backend OAuth endpoint
-    window.location.href = `${API_URL}/auth/google`;
+    // Redirect to backend OAuth endpoint (with /api prefix)
+    window.location.href = `${API_URL}/api/auth/google`;
   };
 
   const features = [

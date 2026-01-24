@@ -18,9 +18,14 @@ class Settings(BaseSettings):
     # CORS settings
     BACKEND_CORS_ORIGINS: list = ["*"]
 
+    # Database and Redis (optional, used by other services)
+    DATABASE_URL: Optional[str] = None
+    REDIS_URL: Optional[str] = None
+
     model_config = {
         "env_file": ".env",
-        "case_sensitive": True
+        "case_sensitive": True,
+        "extra": "ignore"
     }
 
 settings = Settings()

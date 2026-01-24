@@ -14,7 +14,7 @@ class SemanticSearchDto {
   maxResults?: number;
 }
 
-@Controller('api/search')
+@Controller('search')
 @UseGuards(JwtAuthGuard)
 export class SearchController {
   constructor(private aiService: AiService) {}

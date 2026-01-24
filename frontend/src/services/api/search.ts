@@ -17,7 +17,7 @@ export const searchApi = {
     query: string,
     maxResults = 5
   ): Promise<SemanticSearchResult> {
-    const response = await apiClient.post('/api/search/semantic', {
+    const response = await apiClient.post('/search/semantic', {
       query,
       maxResults,
     });

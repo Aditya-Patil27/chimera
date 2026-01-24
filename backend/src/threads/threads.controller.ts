@@ -11,7 +11,7 @@ import {
 import { ThreadsService } from './threads.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
-@Controller('api/threads')
+@Controller('threads')
 @UseGuards(JwtAuthGuard)
 export class ThreadsController {
   constructor(private threadsService: ThreadsService) {}
