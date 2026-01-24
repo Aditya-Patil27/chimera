@@ -2,9 +2,11 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from transformers import AutoTokenizer, T5ForConditionalGeneration
 from app.services.orchestrator import orchestrator
+from app.services.council_orchestrator import get_council_orchestrator
 from typing import Optional, List, Dict, Any
 import torch
 import logging
+import time
 
 # Initialize logging
 logging.basicConfig(level=logging.INFO)
@@ -64,6 +66,34 @@ class TrainRequest(BaseModel):
 class TrainResponse(BaseModel):
     loss: float
     message: str
+
+
+class ScribeRequest(BaseModel):
+    thread_data: ThreadData
+
+
+class ScribeResponse(BaseModel):
+    tldr: str
+    from_sender: str
+    action_required: bool
+    sentiment: str
+    processing_time: float
+
+
+class CouncilRequest(BaseModel):
+    thread_data: ThreadData
+
+
+class CouncilResponse(BaseModel):
+    final_summary: str
+    drafter_output: str
+    critic_feedback: List[str]
+    judge_reasoning: str
+    confidence: int
+    key_takeaways: List[str]
+    action_items: List[str]
+    processing_time: float
+
 
 def load_model():
     """Load the T5 model and tokenizer"""
@@ -243,6 +273,79 @@ async def health_check():
         "model": "google-t5/t5-small",
         "ready": tokenizer is not None and model is not None
     }
+
+
+@router.post("/scribe", response_model=ScribeResponse)
+async def scribe_summary(request: ScribeRequest):
+    """
+    Generate a fast TL;DR summary for inbox display (target: <2 seconds)
+    """
+    try:
+        thread_data = {
+            "emails": [email.dict() for email in request.thread_data.emails],
+            "participants": request.thread_data.participants,
+            "subject": request.thread_data.subject
+        }
+
+        result = orchestrator.process_scribe(thread_data)
+
+        return ScribeResponse(
+            tldr=result.get("tldr", ""),
+            from_sender=result.get("from", ""),
+            action_required=result.get("action_required", False),
+            sentiment=result.get("sentiment", "neutral"),
+            processing_time=result.get("processing_time", 0.0)
+        )
+
+    except Exception as e:
+        logger.error(f"Scribe error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Scribe summarization failed: {str(e)}")
+
+
+@router.post("/council", response_model=CouncilResponse)
+async def council_analysis(request: CouncilRequest):
+    """
+    Run deep LLM Council analysis (Drafter -> Critic -> Judge)
+    Returns hallucination-free, high-quality summary
+    """
+    try:
+        thread_data = {
+            "emails": [email.dict() for email in request.thread_data.emails],
+            "participants": request.thread_data.participants,
+            "subject": request.thread_data.subject
+        }
+
+        council = get_council_orchestrator()
+        result = council.process(thread_data)
+
+        return CouncilResponse(
+            final_summary=result.get("final_summary", ""),
+            drafter_output=result.get("drafter_output", ""),
+            critic_feedback=result.get("critic_feedback", []),
+            judge_reasoning=result.get("judge_reasoning", ""),
+            confidence=result.get("confidence", 0),
+            key_takeaways=result.get("key_takeaways", []),
+            action_items=result.get("action_items", []),
+            processing_time=result.get("processing_time", 0.0)
+        )
+
+    except Exception as e:
+        logger.error(f"Council error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Council analysis failed: {str(e)}")
+
+
+@router.get("/council/status")
+async def council_status():
+    """
+    Get status of Council agents
+    """
+    try:
+        council = get_council_orchestrator()
+        return council.get_status()
+    except Exception as e:
+        logger.error(f"Council status error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to get council status: {str(e)}")
+
 
 @router.post("/reload")
 async def reload_model():
