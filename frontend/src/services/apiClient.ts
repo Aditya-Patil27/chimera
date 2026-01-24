@@ -39,8 +39,7 @@ apiClient.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Token expired or invalid - clear auth and redirect to login
-      localStorage.removeItem('auth_token');
-      localStorage.removeItem('auth_user');
+      localStorage.removeItem('chimera-auth');
       window.location.href = '/login';
     }
     return Promise.reject(error);

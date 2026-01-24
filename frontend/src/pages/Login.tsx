@@ -8,25 +8,51 @@ import GlassCard from '../components/ui/GlassCard';
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const Login = () => {
-  const { isAuthenticated } = useAuthStore();
+  const { token } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Redirect if already authenticated
+  // Redirect if already has token
   useEffect(() => {
-    if (isAuthenticated) {
-      console.log('Login: User is authenticated, redirecting to inbox');
-      const from = (location.state as any)?.from?.pathname || '/inbox';
-      // Use window.location for a clean redirect
-      window.location.href = from;
-    } else {
-      console.log('Login: User not authenticated');
+    // Check store token
+    let hasToken = !!token;
+
+    // Also check localStorage directly as fallback
+    if (!hasToken) {
+      try {
+        const authStorage = localStorage.getItem('chimera-auth');
+        if (authStorage) {
+          const parsed = JSON.parse(authStorage);
+          hasToken = !!parsed?.state?.token;
+        }
+      } catch (e) {}
     }
-  }, [isAuthenticated, location]);
+
+    if (hasToken) {
+      const from = (location.state as any)?.from?.pathname || '/inbox';
+      navigate(from, { replace: true });
+    }
+  }, [token, navigate, location]);
 
   const handleGoogleLogin = () => {
     // Redirect to backend OAuth endpoint (with /api prefix)
     window.location.href = `${API_URL}/api/auth/google`;
+  };
+
+  // DEV ONLY: Bypass login for testing
+  const handleDevBypass = () => {
+    const { setAuth } = useAuthStore.getState();
+    setAuth(
+      {
+        id: 'test-user-id',
+        email: 'test@example.com',
+        firstName: 'Test',
+        lastName: 'User',
+        picture: 'https://via.placeholder.com/150'
+      },
+      'test-token-12345'
+    );
+    navigate('/inbox', { replace: true });
   };
 
   const features = [
@@ -168,11 +194,24 @@ const Login = () => {
             </span>
           </motion.button>
 
+          {/* DEV ONLY: Bypass button */}
+          {import.meta.env.DEV && (
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+              onClick={handleDevBypass}
+              className="mt-4 w-full px-4 py-2 text-xs rounded-lg bg-cyber-surface border border-cyber-border text-cyber-text-muted hover:text-cyber-cyan transition-colors"
+            >
+              [DEV] Bypass Login
+            </motion.button>
+          )}
+
           {/* Privacy Note */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
+            transition={{ delay: 0.9 }}
             className="mt-6 text-center text-xs text-cyber-text-muted"
           >
             By signing in, you agree to let Chimera read your Gmail.
