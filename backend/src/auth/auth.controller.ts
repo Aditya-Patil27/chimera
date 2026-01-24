@@ -33,8 +33,29 @@ export class AuthController {
       const frontendUrl = this.configService.get<string>('frontend.url') || this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173';
       const redirectUrl = `${frontendUrl}/auth/callback?token=${accessToken}&user=${encodeURIComponent(JSON.stringify(user))}`;
 
-      this.logger.log(`Redirecting to: ${redirectUrl.substring(0, 100)}...`);
-      res.redirect(redirectUrl);
+      this.logger.log(`Frontend URL: ${frontendUrl}`);
+      this.logger.log(`Full redirect URL: ${redirectUrl}`);
+      this.logger.log(`Sending HTML redirect page`);
+
+      // Use HTML redirect instead of HTTP redirect to avoid CORS issues
+      res.send(`
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>Redirecting...</title>
+            <script>
+              console.log('Backend redirect page loaded');
+              console.log('Redirecting to:', '${redirectUrl}');
+              window.location.href = '${redirectUrl}';
+            </script>
+          </head>
+          <body>
+            <p>Redirecting to Chimera...</p>
+          </body>
+        </html>
+      `);
+
+      this.logger.log(`HTML redirect page sent successfully`);
     } catch (error) {
       this.logger.error(`OAuth callback error: ${error.message}`);
       const frontendUrl = this.configService.get<string>('frontend.url') || this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173';
